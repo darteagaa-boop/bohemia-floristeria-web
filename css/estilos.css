@@ -304,8 +304,11 @@ main {
 }
 
 .precio {
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.precio strong {
+  font-size: 1.1rem;
   color: var(--color-acento);
 }
 
