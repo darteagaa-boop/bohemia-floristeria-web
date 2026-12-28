@@ -186,3 +186,246 @@ textarea:focus {
   background-color: rgba(255, 255, 255, 0.15);
   outline-color: #ffffff;
 }
+
+/* ---------- Layout principal (Grid) ---------- */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-l);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espacio-m);
+}
+
+.seccion {
+  padding: var(--espacio-l);
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.seccion h2 {
+  margin-top: 0;
+}
+
+.seccion-intro {
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-l);
+  padding: var(--espacio-xl) var(--espacio-l);
+  background-color: var(--color-primario-claro);
+  border-radius: var(--radio);
+}
+
+.portada h1 {
+  margin-top: 0;
+  font-size: 1.9rem;
+}
+
+.buscador {
+  display: flex;
+  gap: var(--espacio-s);
+  align-self: end;
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--espacio-s) var(--espacio-m);
+  font-size: 1rem;
+  border: 1px solid #767676;
+  border-radius: var(--espacio-s);
+}
+
+/* ---------- Botones ---------- */
+.boton,
+.boton-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--espacio-s) var(--espacio-l);
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--color-acento);
+  border: none;
+  border-radius: var(--espacio-s);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton-icono {
+  min-width: 44px;
+  padding: var(--espacio-s);
+}
+
+.boton:hover,
+.boton-icono:hover {
+  background-color: var(--color-acento-oscuro);
+}
+
+.boton:disabled {
+  background-color: #6b6b6b;
+  cursor: wait;
+}
+
+/* ---------- Catálogo (Grid) ---------- */
+.catalogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-m);
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border: 1px solid #e3d9d5;
+  border-radius: var(--radio);
+}
+
+.producto-cuerpo {
+  padding: var(--espacio-m);
+}
+
+.producto h3 {
+  margin: 0 0 var(--espacio-xs);
+}
+
+.producto p {
+  margin: 0 0 var(--espacio-s);
+}
+
+.precio {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-acento);
+}
+
+/* ---------- Formulario ---------- */
+.formulario fieldset {
+  margin: 0 0 var(--espacio-l);
+  padding: var(--espacio-m);
+  border: 1px solid #d6cdc9;
+  border-radius: var(--radio);
+}
+
+.formulario legend {
+  padding: 0 var(--espacio-s);
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-m);
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: var(--espacio-s);
+  font: inherit;
+  border: 1px solid #767676;
+  border-radius: var(--espacio-s);
+  background-color: var(--color-superficie);
+}
+
+.campo small {
+  color: var(--color-texto-suave);
+}
+
+.formulario .opciones {
+  border-style: dashed;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  margin-bottom: var(--espacio-s);
+}
+
+.opcion input {
+  width: 20px;
+  height: 20px;
+}
+
+.estado {
+  min-height: 1.6em;
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+.estado.error {
+  color: var(--color-error);
+}
+
+.errores {
+  grid-column: 1 / -1;
+  margin-bottom: var(--espacio-m);
+  padding: var(--espacio-m);
+  color: var(--color-error);
+  border: 2px solid var(--color-error);
+  border-radius: var(--espacio-s);
+  background-color: #fdecea;
+}
+
+/* ---------- Tarjetas de repartidores ---------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-m);
+}
+
+.tarjeta {
+  padding: var(--espacio-m);
+  border-left: 5px solid var(--color-acento);
+  background-color: var(--color-primario-claro);
+  border-radius: var(--espacio-s);
+}
+
+.tarjeta h3 {
+  margin: 0 0 var(--espacio-xs);
+  font-size: 1.15rem;
+}
+
+.tarjeta p {
+  margin: 0;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  margin-top: var(--espacio-xl);
+  padding: var(--espacio-xl) var(--espacio-m);
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--color-primario);
+}
+
+.pie h2 {
+  margin-top: 0;
+  color: #ffffff;
+}
+
+.pie a {
+  color: #ffd6e7;
+}
+
+.pie-credito {
+  font-size: 0.9rem;
+}
