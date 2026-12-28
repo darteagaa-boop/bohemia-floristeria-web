@@ -1,0 +1,188 @@
+/* =========================================================
+   Bohemia Floristería - Hoja de estilos (enfoque mobile-first)
+   ========================================================= */
+
+/* ---------- Variables CSS ---------- */
+:root {
+  --color-primario: #1b4d3e;
+  --color-primario-claro: #e6f0ec;
+  --color-acento: #ad1457;
+  --color-acento-oscuro: #880e4f;
+  --color-fondo: #fdf8f6;
+  --color-superficie: #ffffff;
+  --color-texto: #2b2b2b;
+  --color-texto-suave: #575757;
+  --color-error: #b3261e;
+  --fuente-base: "Segoe UI", Roboto, Arial, sans-serif;
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --espacio-xs: 0.25rem;
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 1.5rem;
+  --espacio-xl: 2.5rem;
+  --radio: 0.75rem;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.25;
+  color: var(--color-primario);
+}
+
+a {
+  color: var(--color-acento);
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salto {
+  position: absolute;
+  left: -999px;
+  top: var(--espacio-s);
+  padding: var(--espacio-s) var(--espacio-m);
+  background: var(--color-superficie);
+  color: var(--color-primario);
+  z-index: 100;
+}
+
+.salto:focus {
+  left: var(--espacio-s);
+}
+
+/* ---------- Encabezado y menú (Flexbox) ---------- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding: var(--espacio-m);
+  background-color: var(--color-primario);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  color: #ffffff;
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 2px solid #ffffff;
+  border-radius: var(--espacio-s);
+  cursor: pointer;
+}
+
+.menu-icono,
+.menu-icono::before,
+.menu-icono::after {
+  display: block;
+  width: 22px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+.menu-icono {
+  position: relative;
+}
+
+.menu-icono::before,
+.menu-icono::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-icono::before {
+  top: -7px;
+}
+
+.menu-icono::after {
+  top: 7px;
+}
+
+.navegacion {
+  width: 100%;
+}
+
+.menu {
+  display: none;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu.abierto {
+  display: flex;
+}
+
+.menu a {
+  display: block;
+  padding: var(--espacio-s) var(--espacio-m);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: var(--espacio-s);
+}
+
+.menu a:hover,
+.menu a:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  outline-color: #ffffff;
+}
