@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bohemia Floristería: sistema web para la gestión de pedidos personalizados y entregas en una floristería.">
+  <title>Bohemia Floristería | Pedidos personalizados y entregas de flores</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="encabezado">
+    <a class="marca" href="#inicio">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Bohemia</span>
+    </a>
+    <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-icono" aria-hidden="true"></span>
+    </button>
+    <nav class="navegacion" aria-label="Principal">
+      <ul id="menu-principal" class="menu">
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#pedido">Hacer pedido</a></li>
+        <li><a href="#repartidores">Repartidores</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="portada" aria-labelledby="titulo-portada">
+      <div class="portada-texto">
+        <h1 id="titulo-portada">Flores frescas para cada ocasión</h1>
+        <p>Arma tu arreglo, elige la fecha de entrega y nosotras nos encargamos de llevarlo a domicilio en Quevedo.</p>
+        <a class="boton" href="#pedido">Hacer un pedido</a>
+      </div>
+      <form class="buscador" role="search" action="#catalogo" method="get">
+        <label for="buscar" class="solo-lectores">Buscar arreglos</label>
+        <input type="search" id="buscar" name="q" placeholder="Rosas, girasoles...">
+        <button type="submit" class="boton-icono" aria-label="Buscar">
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15" y1="15" x2="22" y2="22" stroke="currentColor" stroke-width="2.5"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section id="catalogo" class="seccion" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Catálogo de arreglos</h2>
+      <p class="seccion-intro">Todos los arreglos se preparan el mismo día de la entrega.</p>
+      <div class="catalogo">
+        <article class="producto">
+          <img src="img/rosas.svg" alt="Ilustración de un ramo de tres rosas rojas envuelto en papel" width="400" height="300">
+          <div class="producto-cuerpo">
+            <h3>Ramo de rosas</h3>
+            <p>12 rosas rojas con follaje y papel kraft.</p>
+            <p class="precio">$25,00</p>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="img/girasoles.svg" alt="Ilustración de un ramo de dos girasoles" width="400" height="300">
+          <div class="producto-cuerpo">
+            <h3>Ramo de girasoles</h3>
+            <p>6 girasoles con eucalipto y lazo de yute.</p>
+            <p class="precio">$18,00</p>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="img/tulipanes.svg" alt="Ilustración de un ramo de tulipanes de colores" width="400" height="300">
+          <div class="producto-cuerpo">
+            <h3>Tulipanes surtidos</h3>
+            <p>10 tulipanes de colores en papel coreano.</p>
+            <p class="precio">$30,00</p>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="img/orquidea.svg" alt="Ilustración de una orquídea lila en maceta" width="400" height="300">
+          <div class="producto-cuerpo">
+            <h3>Orquídea en maceta</h3>
+            <p>Orquídea phalaenopsis en maceta de cerámica.</p>
+            <p class="precio">$35,00</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pedido" class="seccion" aria-labelledby="titulo-pedido">
+      <h2 id="titulo-pedido">Formulario de pedido</h2>
+      <p class="seccion-intro">Los campos marcados con * son obligatorios.</p>
+      <form id="form-pedido" class="formulario" action="#" method="post">
+        <fieldset>
+          <legend>Datos del cliente</legend>
+          <div class="campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" required minlength="5" maxlength="80" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]{5,80}" autocomplete="name" aria-describedby="ayuda-nombre">
+            <small id="ayuda-nombre">Solo letras y espacios.</small>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="correo" required autocomplete="email">
+          </div>
+          <div class="campo">
+            <label for="telefono">Celular *</label>
+            <input type="tel" id="telefono" name="telefono" required pattern="09[0-9]{8}" autocomplete="tel" aria-describedby="ayuda-telefono">
+            <small id="ayuda-telefono">10 dígitos, por ejemplo 0987654321.</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detalles del pedido</legend>
+          <div class="campo">
+            <label for="arreglo">Arreglo *</label>
+            <select id="arreglo" name="arreglo" required>
+              <option value="">Selecciona un arreglo</option>
+              <option value="rosas">Ramo de rosas ($25,00)</option>
+              <option value="girasoles">Ramo de girasoles ($18,00)</option>
+              <option value="tulipanes">Tulipanes surtidos ($30,00)</option>
+              <option value="orquidea">Orquídea en maceta ($35,00)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cantidad">Cantidad *</label>
+            <input type="number" id="cantidad" name="cantidad" required min="1" max="20" step="1" value="1" aria-describedby="ayuda-cantidad">
+            <small id="ayuda-cantidad">Entre 1 y 20 unidades.</small>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha de entrega *</label>
+            <input type="date" id="fecha" name="fecha_entrega" required min="2027-01-04" max="2027-12-31">
+          </div>
+          <div class="campo">
+            <label for="direccion">Dirección de entrega *</label>
+            <input type="text" id="direccion" name="direccion" required minlength="10" maxlength="120" autocomplete="address-line1">
+          </div>
+          <div class="campo">
+            <label for="mensaje">Mensaje para la tarjeta</label>
+            <textarea id="mensaje" name="mensaje" rows="3" maxlength="150" aria-describedby="ayuda-mensaje"></textarea>
+            <small id="ayuda-mensaje">Máximo 150 caracteres.</small>
+          </div>
+          <fieldset class="opciones">
+            <legend>Forma de pago *</legend>
+            <div class="opcion">
+              <input type="radio" id="pago-efectivo" name="pago" value="efectivo" required>
+              <label for="pago-efectivo">Efectivo contra entrega</label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="pago-transferencia" name="pago" value="transferencia">
+              <label for="pago-transferencia">Transferencia bancaria</label>
+            </div>
+          </fieldset>
+          <div class="opcion">
+            <input type="checkbox" id="terminos" name="terminos" required>
+            <label for="terminos">Acepto las condiciones de entrega *</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="boton">Enviar pedido</button>
+        <p id="estado-pedido" class="estado" role="status"></p>
+      </form>
+    </section>
+
+    <section id="repartidores" class="seccion" aria-labelledby="titulo-repartidores">
+      <h2 id="titulo-repartidores">Nuestros repartidores</h2>
+      <p class="seccion-intro">Consulta el equipo que lleva los pedidos a domicilio. Los datos se cargan desde una API pública de prueba.</p>
+      <button type="button" id="btn-repartidores" class="boton">Ver repartidores</button>
+      <p id="estado-api" class="estado" role="status" aria-live="polite"></p>
+      <div id="lista-repartidores" class="tarjetas"></div>
+    </section>
+  </main>
+
+  <footer id="contacto" class="pie">
+    <h2>Contacto</h2>
+    <p>Av. 7 de Octubre y Calle Décima, Quevedo, Los Ríos</p>
+    <p>Teléfono: <a href="tel:+593987654321">098 765 4321</a> · Correo: <a href="mailto:pedidos@bohemiafloristeria.ec">pedidos@bohemiafloristeria.ec</a></p>
+    <p class="pie-credito">© 2026 Bohemia Floristería · Proyecto Fin de Curso de Aplicaciones Web, UTEQ</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
